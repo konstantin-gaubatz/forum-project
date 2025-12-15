@@ -5,6 +5,7 @@ import ait.forumproject.dto.PostDto;
 import ait.forumproject.dto.PostPayloadDto;
 import ait.forumproject.service.ForumService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
@@ -17,6 +18,7 @@ public class ForumController {
     private final ForumService forumService;
 
     @PostMapping("/forum/post/{author}")
+    @ResponseStatus(HttpStatus.CREATED)
     public PostDto addPost(@PathVariable String author, @RequestBody PostPayloadDto postPayloadDto) {
         return forumService.addPost(author, postPayloadDto);
     }
@@ -27,6 +29,7 @@ public class ForumController {
     }
 
     @PatchMapping("/forum/post/{postId}/like")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void addLike(@PathVariable Long postId) {
         forumService.addLike(postId);
     }
