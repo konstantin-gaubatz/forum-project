@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class CommentDto {
 
-    private String user;
+    private String userName;
     private String message;
     private LocalDateTime dateCreated;
     private Long likes;

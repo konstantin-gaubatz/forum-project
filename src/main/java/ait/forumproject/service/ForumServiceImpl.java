@@ -7,6 +7,7 @@ import ait.forumproject.dto.CommentPayloadDto;
 import ait.forumproject.dto.PostDto;
 import ait.forumproject.dto.PostPayloadDto;
 import ait.forumproject.exceptions.NotFoundException;
+import ait.forumproject.model.Comment;
 import ait.forumproject.model.Post;
 import ait.forumproject.model.Tag;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -62,31 +65,68 @@ public class ForumServiceImpl implements ForumService {
 
     @Override
     public List<PostDto> findPostsByAuthor(String author) {
-        return List.of();
+        List<Post> posts = postRepository.findByAuthor(author);
+        return posts.stream()
+                .map(post -> modelMapper.map(post, PostDto.class))
+                .toList();
     }
 
     @Override
+    @Transactional
     public PostDto addComment(Long postId, String commenter, CommentPayloadDto commentPayloadDto) {
-        return null;
+        Post post = postRepository.findById(postId).orElseThrow(NotFoundException::new);
+        Comment comment = new Comment(commenter, commentPayloadDto.getMessage());
+        comment.setPost(post);
+        commentRepository.save(comment);
+        post.addComment(comment);
+        return modelMapper.map(post, PostDto.class);
     }
 
     @Override
+    @Transactional
     public PostDto deletePostById(Long postId) {
-        return null;
+        Post post = postRepository.findById(postId).orElseThrow(NotFoundException::new);
+        postRepository.delete(post);
+        return modelMapper.map(post, PostDto.class);
     }
 
     @Override
     public List<PostDto> findPostsByTags(List<String> tags) {
-        return List.of();
+        List<Post> posts = postRepository.findByTagsNameInIgnoreCase(tags);
+        return posts.stream()
+                .map(post -> modelMapper.map(post, PostDto.class))
+                .toList();
     }
 
     @Override
     public List<PostDto> findPostsByPeriod(LocalDate dateFrom, LocalDate dateTo) {
-        return List.of();
+        LocalDateTime start = dateFrom.atStartOfDay();
+        LocalDateTime end = dateTo.atTime(LocalTime.MAX);
+        List<Post> posts = postRepository.findByDateCreatedBetween(start, end);
+        return posts.stream()
+                .map(post -> modelMapper.map(post, PostDto.class))
+                .toList();
     }
 
     @Override
+    @Transactional
     public PostDto updatePost(Long postId, PostPayloadDto postPayloadDto) {
-        return null;
+        Post post = postRepository.findById(postId).orElseThrow(NotFoundException::new);
+
+        if (postPayloadDto.getTitle() != null && !postPayloadDto.getTitle().equals(post.getTitle())) {
+            post.setTitle(postPayloadDto.getTitle());
+        }
+
+        if (postPayloadDto.getContent() != null && !postPayloadDto.getContent().equals(post.getContent())) {
+            post.setContent(postPayloadDto.getContent());
+        }
+
+        if (postPayloadDto.getTags() != null) {
+            for (String tagName : postPayloadDto.getTags()) {
+                Tag tag = tagRepository.findById(tagName).orElseGet(() -> tagRepository.save(new Tag(tagName)));
+                post.addTag(tag);
+            }
+        }
+        return modelMapper.map(post, PostDto.class);
     }
 }
