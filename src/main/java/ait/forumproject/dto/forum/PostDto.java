@@ -1,4 +1,4 @@
-package ait.forumproject.dto;
+package ait.forumproject.dto.forum;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

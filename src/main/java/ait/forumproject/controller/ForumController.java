@@ -1,8 +1,8 @@
 package ait.forumproject.controller;
 
-import ait.forumproject.dto.CommentPayloadDto;
-import ait.forumproject.dto.PostDto;
-import ait.forumproject.dto.PostPayloadDto;
+import ait.forumproject.dto.forum.CommentPayloadDto;
+import ait.forumproject.dto.forum.PostDto;
+import ait.forumproject.dto.forum.PostPayloadDto;
 import ait.forumproject.service.ForumService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;

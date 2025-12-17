@@ -1,8 +1,8 @@
 package ait.forumproject.service;
 
-import ait.forumproject.dto.CommentPayloadDto;
-import ait.forumproject.dto.PostDto;
-import ait.forumproject.dto.PostPayloadDto;
+import ait.forumproject.dto.forum.CommentPayloadDto;
+import ait.forumproject.dto.forum.PostDto;
+import ait.forumproject.dto.forum.PostPayloadDto;
 
 import java.time.LocalDate;
 import java.util.List;

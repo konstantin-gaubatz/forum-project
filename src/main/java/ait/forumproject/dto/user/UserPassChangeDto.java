@@ -1,4 +1,4 @@
-package ait.forumproject.dto;
+package ait.forumproject.dto.user;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 @Getter
 @AllArgsConstructor
 @NoArgsConstructor
-public class CommentPayloadDto {
+public class UserPassChangeDto {
 
-    private String message;
+    private String password;
 }
