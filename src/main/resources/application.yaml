@@ -1,0 +1,17 @@
+spring:
+  application:
+    name:
+      forum-project
+
+#PostgreSQL by aiven.io
+  datasource:
+    url: jdbc:postgresql://ait-forum-test-konstantin-gaubatz.h.aivencloud.com:22640/defaultdb
+    username: avnadmin
+    password: ${aiven_pass}
+
+#Hibernate
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true

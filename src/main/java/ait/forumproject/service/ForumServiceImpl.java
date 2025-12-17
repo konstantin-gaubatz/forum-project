@@ -78,7 +78,7 @@ public class ForumServiceImpl implements ForumService {
         Comment comment = new Comment(commenter, commentPayloadDto.getMessage());
         comment.setPost(post);
         commentRepository.save(comment);
-        post.addComment(comment);
+        // post.addComment(comment);
         return modelMapper.map(post, PostDto.class);
     }
 
@@ -86,6 +86,7 @@ public class ForumServiceImpl implements ForumService {
     @Transactional
     public PostDto deletePostById(Long postId) {
         Post post = postRepository.findById(postId).orElseThrow(NotFoundException::new);
+        // commentRepository.deleteAll(post.getComments()); Можно либо так, либо через каскад в сущности поста.
         postRepository.delete(post);
         return modelMapper.map(post, PostDto.class);
     }

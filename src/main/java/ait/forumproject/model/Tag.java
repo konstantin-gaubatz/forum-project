@@ -1,9 +1,6 @@
 package ait.forumproject.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.HashSet;
@@ -18,6 +15,7 @@ import java.util.Set;
 public class Tag {
 
     @Id
+    @Column(name = "name")
     private String name;
     @ManyToMany(mappedBy = "tags")
     private Set<Post> posts = new HashSet<>();
