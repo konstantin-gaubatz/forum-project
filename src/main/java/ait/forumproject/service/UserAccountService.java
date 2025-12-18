@@ -16,5 +16,5 @@ public interface UserAccountService {
 
     UserRolesDto deleteUserRole(String login, String role);
 
-    void changeUserPassword(UserPassChangeDto userPassChangeDto, String oldPassword);
+    void changeUserPassword(String login, String newPassword);
 }

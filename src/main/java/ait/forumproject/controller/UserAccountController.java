@@ -46,7 +46,7 @@ public class UserAccountController {
 
     @PatchMapping("/password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void changeUserPassword(@RequestHeader("X-Password") String oldPassword, @RequestBody UserPassChangeDto userPassChangeDto) {
-        userAccountService.changeUserPassword(userPassChangeDto, oldPassword);
+    public void changeUserPassword(@RequestBody UserPassChangeDto userPassChangeDto) {
+        userAccountService.changeUserPassword("username", userPassChangeDto.getPassword());
     }
 }
