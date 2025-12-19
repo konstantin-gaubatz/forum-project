@@ -6,12 +6,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.security.Principal;
+
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/account")
 public class UserAccountController {
 
     private final UserAccountService userAccountService;
+
+    @PostMapping("/login")
+    public UserInfoDto login(Principal principal) {
+        return userAccountService.getUser(principal.getName());
+    }
 
     @PostMapping("/register")
     @ResponseStatus(HttpStatus.CREATED)
@@ -46,7 +53,7 @@ public class UserAccountController {
 
     @PatchMapping("/password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void changeUserPassword(@RequestBody UserPassChangeDto userPassChangeDto) {
-        userAccountService.changeUserPassword("username", userPassChangeDto.getPassword());
+    public void changeUserPassword(Principal principal, @RequestBody UserPassChangeDto userPassChangeDto) {
+        userAccountService.changeUserPassword(principal.getName(), userPassChangeDto.getPassword());
     }
 }
