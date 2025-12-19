@@ -10,7 +10,9 @@ import ait.forumproject.exceptions.NotFoundException;
 import ait.forumproject.model.Comment;
 import ait.forumproject.model.Post;
 import ait.forumproject.model.Tag;
+import ait.forumproject.service.logging.PostLogger;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,6 +26,7 @@ import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
+// @Slf4j(topic = "Forum Service")
 public class ForumServiceImpl implements ForumService {
 
     private final PostRepository postRepository;
@@ -53,11 +56,13 @@ public class ForumServiceImpl implements ForumService {
     @Override
     public PostDto findPostById(Long postId) {
         Post post = postRepository.findById(postId).orElseThrow(NotFoundException::new);
+        // log.info("Retrieved post with ID: {}", postId);
         return modelMapper.map(post, PostDto.class);
     }
 
     @Override
     @Transactional
+    @PostLogger
     public void addLike(Long postId) {
         Post post = postRepository.findById(postId).orElseThrow(NotFoundException::new);
         post.addLike();
@@ -111,6 +116,7 @@ public class ForumServiceImpl implements ForumService {
 
     @Override
     @Transactional
+    @PostLogger
     public PostDto updatePost(Long postId, PostPayloadDto postPayloadDto) {
         Post post = postRepository.findById(postId).orElseThrow(NotFoundException::new);
 
