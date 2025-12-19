@@ -22,10 +22,14 @@ public class SecurityConfiguration {
 
     @Bean
     SecurityFilterChain getSecurityFilterChain(HttpSecurity http) throws Exception {
-        http.httpBasic(Customizer.withDefaults());
+        http.cors(Customizer.withDefaults());
         http.csrf(AbstractHttpConfigurer::disable);
+        http.httpBasic(Customizer.withDefaults());
+
         http.authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/account/register", "/forum/posts/**").permitAll()
+                .requestMatchers("/account/register").permitAll()
+
+                .requestMatchers(HttpMethod.GET, "/forum/post/{id}", "/forum/posts/**").permitAll()
 
                 .requestMatchers("/account/user/{login}/role/{role}").hasRole(UserRole.ADMINISTRATOR.name())
 
